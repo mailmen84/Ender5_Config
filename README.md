@@ -14,6 +14,7 @@ Full Klipper configuration for my upgraded Creality Ender 5.
 | Hotend temperature sensor | Stock Ender 5 sensor, limited to 250 °C |
 | Bed probe | Creality CR Touch |
 | Filament used for calibration | PLA |
+| Build plate | IdeaFormer double-sided PEI spring steel sheet, 220 x 220 mm |
 | Display | Stock Ender display on EXP1 |
 | Host | Raspberry Pi 3 Model B with MainsailOS (Klipper and Mainsail), connected by USB |
 
@@ -35,6 +36,7 @@ Full Klipper configuration for my upgraded Creality Ender 5.
 | `macros.cfg` | `START_PRINT` and `END_PRINT`, called by Cura |
 | `motion_test.cfg` | `MOTION_TEST`, checks whether the X and Y motors lose steps |
 | `models/` | Models made for this printer |
+| `tests/` | Ready-to-print pressure advance test for PLA |
 
 `mainsail.cfg` is also required. MainsailOS already contains it.
 
@@ -45,13 +47,14 @@ Full Klipper configuration for my upgraded Creality Ender 5.
 | Print area | 220 x 220 x 300 mm |
 | Z `rotation_distance` | 8 (50 mm commanded, 50 mm measured) |
 | Extruder `rotation_distance` | 8.0 (Micro Swiss value, 400 steps per mm) |
-| Probe offset from the nozzle | X -45 mm, Y -19 mm, Z 0.830 mm |
+| Probe offset from the nozzle | X -45 mm, Y -19 mm, Z 0.755 mm |
 | Probe repeatability | 0.010 mm range |
-| Bed mesh | 5 x 5 points, 0.370 mm range |
+| Bed mesh | 5 x 5 points, 0.203 mm range, measured with the bed at 60 °C |
+| Pressure advance | 0.04 (yellow PLA at 210 °C) |
 | Maximum acceleration | 1000 mm/s² |
 
 Hotend and bed heater control were tuned with `PID_CALIBRATE` at 210 °C and 60 °C.
-Pressure advance is not calibrated yet.
+Pressure advance depends on the filament. Print `tests/pressure_advance_test_PLA.gcode` again for a new PLA: the value is the height with the best corners in mm x 0.005.
 
 The probe cannot reach the right 45 mm of the bed. Klipper uses the values from the edge of the mesh there.
 
@@ -95,7 +98,7 @@ Settings for PLA:
 4. If the address from step 2 is different, change `serial:` in the `[mcu]` section.
 5. Restart Klipper with `sudo systemctl restart klipper`.
 6. Check the endstops with `QUERY_ENDSTOPS` before the first `G28`.
-7. Run `PROBE_CALIBRATE` and `BED_MESH_CALIBRATE` again if the nozzle, probe or bed was moved.
+7. Run `PROBE_CALIBRATE` and `BED_MESH_CALIBRATE` again if the nozzle, probe or bed was moved. Always run `PROBE_CALIBRATE` first.
 
 If the mainboard firmware has to be rebuilt, use these options in `make menuconfig`:
 
