@@ -13,8 +13,9 @@ Full Klipper configuration for my upgraded Creality Ender 5.
 | Extruder and hotend | Micro Swiss NG direct drive, 0.4 mm nozzle |
 | Hotend temperature sensor | Stock Ender 5 sensor, limited to 250 °C |
 | Bed probe | Creality CR Touch |
+| Filament used for calibration | PLA |
 | Display | Stock Ender display on EXP1 |
-| Host | Raspberry Pi with MainsailOS (Klipper and Mainsail), connected by USB |
+| Host | Raspberry Pi 3 Model B with MainsailOS (Klipper and Mainsail), connected by USB |
 
 ### Wiring on the mainboard
 
@@ -70,7 +71,7 @@ End G-code:
 END_PRINT
 ```
 
-Starting settings for PLA:
+Settings for PLA:
 
 | Setting | Value |
 |---|---|
